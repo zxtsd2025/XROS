@@ -1,0 +1,17 @@
+# 大镜像不进入 Git；由 GitHub Release 提供
+/artifacts/*.img
+/artifacts/*.qcow2
+/artifacts/*.vdi
+/artifacts/*.ppm
+# 构建缓存/本地临时数据
+/pkgcache-fixed/
+/rootfs-mnt/
+/scripts/__pycache__/
+__pycache__/
+*.pyc
+.rootloop
+.src-loop
+.host-deploy-ts
+# 不公开的失败启动 journal
+/logs/xros-failed-boot-journal/
+/logs/packages/

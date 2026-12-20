@@ -1,0 +1,8 @@
+# /etc/fstab: XROS rootfs
+# root 由内核 root=UUID=... 挂载；这里保留一条显式记录便于工具识别。
+UUID=15a1a974-4a51-4709-885a-b7fd2bb28abf  /  ext4  rw,relatime  0 1
+proc       /proc  proc    defaults  0 0
+sysfs      /sys   sysfs   defaults  0 0
+devpts     /dev/pts devpts gid=5,mode=620 0 0
+tmpfs      /run   tmpfs   defaults,mode=0755 0 0
+tmpfs      /tmp   tmpfs   defaults,mode=1777 0 0

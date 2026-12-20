@@ -1,0 +1,8 @@
+Welcome to XROS beta1.0 (KDE Plasma)
+
+  * 系统用户: xros / xros      root / xros      (请尽快修改)
+  * KDE Plasma 6.8 + Wayland，开机自动登录 xros
+  * 包管理器: xrpkg（/usr/bin/xrpkg），源码/配方位于 /usr/share/xrpkg
+  * 查看已安装包: sudo mount --bind / /mnt/xros && sudo xrpkg list --root /mnt/xros --db /mnt/xros/var/lib/xrpkg/local.db
+  * 安装本地包: sudo xrpkg install ./package.pkg.tar.zst --root /mnt/xros --db /mnt/xros/var/lib/xrpkg/local.db
+

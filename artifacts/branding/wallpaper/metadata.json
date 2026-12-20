@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "XROS Project"
+            }
+        ],
+        "Id": "XROS",
+        "License": "CC-BY-SA-4.0",
+        "Name": "XROS",
+        "Name[zh_CN]": "XROS"
+    }
+}

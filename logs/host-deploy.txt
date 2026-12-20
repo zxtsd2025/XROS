@@ -1,0 +1,30 @@
+# XROS 实机部署记录（2026-12-20）
+
+宿主：Arch Linux，UEFI GRUB，启动盘 /dev/sdb2 (btrfs)，ESP /dev/sdb1
+- XROS rootfs：btrfs 子卷 @xros（subvolid 262），挂载点 /mnt/xros-root
+- 客户端 ext4 镜像源：/dev/loop0p1 -> /mnt/xros-src（只读）
+- root 分区 PARTUUID：4e93ac67-c1ab-495a-b91c-91b4a7bb92af
+- btrfs UUID：c186c02c-dc46-4b87-8b6f-f339254cfc03
+- 新内核：/mnt/xros-root/boot/vmlinuz，uname release 7.4.0-rc7
+- 新内核配置：BTRFS、AMDGPU、SIMPLEDRM、NOUVEAU、FW_LOADER_COMPRESS(+ZSTD)、USER_NS 等
+- 已装入 @xros 的 firmware：linux-firmware-amdgpu、linux-firmware-realtek、linux-firmware-whence
+- 宿主 /boot/grub/custom.cfg 备份：/boot/grub/custom.cfg.xros-backup-20261220-093059
+- 新 GRUB 菜单项（默认启动项未改）：
+  * XROS beta1.0 KDE (Linux 7.4.0-rc7)
+  * XROS beta1.0 文本模式 (实机诊断)
+- 未改动 Windows/LDM 分区；未改宿主 /etc/fstab；未改宿主默认启动项。
+- 测试：同一 rootfs 的 btrfs 子卷已在 QEMU/KVM 中成功启动到 KDE（见 artifacts/xros-btrfs-test.png）；
+  宿主实机重启需要使用者亲自选择 GRUB 项，本会话不重启宿主机。
+- 回滚：从宿主 GRUB 的普通 Arch/Windows 项启动后，删除 /boot/grub/custom.cfg 中
+  "# XROS beta1.0 实机测试" 之后的块，并删除 @xros 子卷即可。
+- 最终实机内核重新构建并通过 FW_LOADER_COMPRESS(+ZSTD) 检查；firmware 已装入 @xros。
+- 最终验证（新内核 + btrfs root）：QEMU/KVM 启动成功，KDE Wayland、SSH、0 failed unit；截图 artifacts/xros-btrfs-test.png。
+- 宿主重启测试需要使用者手动选择 GRUB 菜单项；本会话未重启宿主机。
+
+## 2026-12-20 10:xx 实机首次启动失败后的修复
+- 现象：正常 KDE 项启动后 amdgpu 报 `polaris10_sdma.bin`/`polaris10_vce.bin` 加载失败，GPU 初始化失败；没有 DRM，KDE 不出现。
+- 原因：DRM_AMDGPU 被编译为 built-in，在 rootfs 挂载前就探测 GPU，固件在 /usr/lib/firmware 中尚不可用；不是 btrfs 损坏。
+- journal 中 `systemd-gpt-auto-generator ... /dev/root` 是无 initramfs 的良性提示；`system.journal corrupted or uncleanly shut down` 是镜像带来的旧持久日志未干净关闭。旧日志已保存到 logs/xros-failed-boot-journal/ 并从 @xros 清理。
+- 修复：DRM_AMDGPU/DRM_NOUVEAU/DRM_I915 改为 =m；/etc/modules-load.d/xros-gpu.conf 提前加载 amdgpu/nouveau/i915；GRUB 命令行增加 systemd.gpt_auto=no；清理旧 journal。
+- 验证：新模块化内核 + @xros rootfs 的独立 btrfs 镜像在 QEMU/KVM 启动成功，amdgpu/nouveau/i915 模块加载，KDE Wayland、SSH、0 failed unit（artifacts/xros-btrfs-test.png）。
+- 仍需使用者在宿主机 GRUB 重新选择 XROS 正常项完成最终实机验证。

@@ -1,0 +1,11 @@
+NAME="XROS"
+PRETTY_NAME="XROS beta1.0 (KDE Plasma)"
+VERSION_ID="beta1.0"
+VERSION="beta1.0"
+VERSION_CODENAME=xros
+ID=xros
+ID_LIKE=arch
+ANSI_COLOR="0;36"
+HOME_URL="https://xros.local/"
+BUG_REPORT_URL="https://xros.local/"
+LOGO=xros

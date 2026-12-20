@@ -1,0 +1,139 @@
+format = 2
+name = "local"
+arch = "x86_64"
+
+[[packages]]
+name = "app"
+version = "1.0"
+requires = ["libbar >= 1.0"]
+filename = "app-1.0.xpkg"
+sha256 = "d2ba1f650fc7ac9ab0f4ea97c831c1d280c3a27c7396ed70bd67d75da8b21c88"
+
+[[packages]]
+name = "bash"
+version = "5.2.21"
+requires = ["glibc >= 2.0"]
+filename = "bash-5.2.21.xpkg"
+sha256 = "e30608ce0d11f4b1b72e78d5e5809f7b39a1409440b51367199e49f73a139139"
+
+[[packages]]
+name = "binutils"
+version = "2.42"
+requires = []
+filename = "binutils-2.42.xpkg"
+sha256 = "e0b4f7ca8421587ddd26a4bddebc9628fadc1026efd380917568d172f76a510c"
+
+[[packages]]
+name = "coreutils"
+version = "9.4"
+requires = ["glibc >= 2.0"]
+filename = "coreutils-9.4.xpkg"
+sha256 = "7b34b32327628775387e4f2ad2e5002512286f6839295cf51ab35494d3f3925f"
+
+[[packages]]
+name = "gcc"
+version = "13.2.0"
+requires = []
+filename = "gcc-13.2.0.xpkg"
+sha256 = "c8be1c855ffbe81f2161c9be3b4376c33982dcb6dd1587394ca9e35d4bf8329b"
+
+[[packages]]
+name = "glibc"
+version = "2.44"
+requires = []
+filename = "glibc-2.44.xpkg"
+sha256 = "4cbd53f4b45452c7d6c1a7797e707d92803a0ccffdbddce6d568e9cb7e0c8283"
+
+[[packages]]
+name = "gmp"
+version = "6.3.0"
+requires = ["glibc >= 2.0"]
+filename = "gmp-6.3.0.xpkg"
+sha256 = "b99fa6df3b5899006f9441f419e774ad22311aabc08ace1df8ab1565d96e1294"
+
+[[packages]]
+name = "hello"
+version = "1.0"
+requires = []
+filename = "hello-1.0.xpkg"
+sha256 = "057b8be88e832318c4a6013c2797b3d9728df55262b1375d38a339fb5f2ac005"
+
+[[packages]]
+name = "isl"
+version = "0.26"
+requires = [
+    "glibc >= 2.0",
+    "gmp >= 6.0",
+]
+filename = "isl-0.26.xpkg"
+sha256 = "e5f30eefa925ad531b705016fa1b8b545b8127fac5b59c563c7df0304c7260ee"
+
+[[packages]]
+name = "libbar"
+version = "1.0"
+requires = ["libfoo >= 1.0"]
+filename = "libbar-1.0.xpkg"
+sha256 = "f5bd6ece09f9291960dd65fa9f90c14e70824dd46256ba3730897aff2d81b035"
+
+[[packages]]
+name = "libfoo"
+version = "1.5"
+requires = []
+filename = "libfoo-1.5.xpkg"
+sha256 = "3552f96720678ba79bdcd393f4ba5100b0ad1d5ad25d7594cfbcc4bab6b97c84"
+
+[[packages]]
+name = "libfoo"
+version = "2.1"
+requires = []
+filename = "libfoo-2.1.xpkg"
+sha256 = "d3b8d68b28d8372f4e8b948c545fa786b2be7f2f6d5d42074ed68ac8f1d5df2d"
+
+[[packages]]
+name = "linux"
+version = "7.4.0"
+requires = []
+filename = "linux-7.4.0.xpkg"
+sha256 = "0764561016a2b7466162ace3b5a1378c4864d87df3716852ddd8f37404e19181"
+
+[[packages]]
+name = "lock-demo"
+version = "1.0"
+requires = []
+filename = "lock-demo-1.0.xpkg"
+sha256 = "fede75d30642507d21be50285b1cff1fde4f2cae228a812a418a3eb70f739067"
+
+[[packages]]
+name = "ncurses"
+version = "6.4"
+requires = ["glibc >= 2.0"]
+filename = "ncurses-6.4.xpkg"
+sha256 = "e9cc5560c73a81340707496f7321e78aabe49e9c144429a407e80a983fe9f524"
+
+[[packages]]
+name = "openssl"
+version = "3.1"
+requires = []
+filename = "openssl-3.1.xpkg"
+sha256 = "e5b266b6e1a672e803dac41fe866fd0b90e5254f2c91d9e2e7a3b73c9fad9548"
+
+[[packages]]
+name = "xrpkg"
+version = "0.1.0"
+requires = ["glibc >= 2.44"]
+filename = "xrpkg-0.1.0.xpkg"
+sha256 = "3929d4f7d4352325bc7d1f9de7cc5377533dbd8d2b6a3225dd405c6f1c275689"
+
+[[packages]]
+name = "zlib"
+version = "1.3.1"
+requires = []
+filename = "zlib-1.3.1.xpkg"
+sha256 = "6636cc08551bce7f6aed47d433a7279dd1345ab28fc4d0b408347ebd91c49ee6"
+
+[[packages]]
+name = "zstd"
+version = "1.5.5"
+requires = ["glibc >= 2.0"]
+filename = "zstd-1.5.5.xpkg"
+sha256 = "29a43dbbbd61c18b3a36bc45f5b3edd433282926533b199f1dbee1581da8fc04"

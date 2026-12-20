@@ -1,0 +1,2 @@
+## XROS live/开发镜像：wheel 用户免密使用 sudo（生产部署请删除本文件）。
+%wheel ALL=(ALL:ALL) NOPASSWD: ALL
