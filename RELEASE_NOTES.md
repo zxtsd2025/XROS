@@ -7,7 +7,6 @@ glibc 2.44 ABI 基线，Linux 7.4.0-rc7 mainline 内核。
 
 - `xros-kde.qcow2.part-*`：QEMU/KVM 镜像分卷（合并为 `xros-kde.qcow2`）
 - `xros-kde.vdi.part-*`：VirtualBox 镜像分卷（合并为 `xros-kde.vdi`）
-- `xros-kde.img.part-*`：原始 ext4 磁盘镜像分卷（合并为 `xros-kde.img`，可选）
 - `SHA256SUMS`：合并后的整文件 SHA256
 - `parts-SHA256SUMS`：上传分卷的 SHA256
 - `xrpkg-0.1.0.xpkg`：xrpkg 0.1.0 包（可选）
@@ -19,7 +18,6 @@ GitHub Release 单附件上限为 2 GiB，因此镜像按 1900 MiB 切分。下�
 ```bash
 cat xros-kde.qcow2.part-* > xros-kde.qcow2
 cat xros-kde.vdi.part-* > xros-kde.vdi
-cat xros-kde.img.part-* > xros-kde.img
 
 # 检查分卷
 sha256sum -c parts-SHA256SUMS
@@ -27,6 +25,9 @@ sha256sum -c parts-SHA256SUMS
 # 检查合并后的整文件（只需要检查已下载的镜像）
 sha256sum -c SHA256SUMS --ignore-missing
 ```
+
+# 原始 ext4 磁盘镜像 xros-kde.img 不随 Release 上传；如需裸盘请由 qcow2 转换：
+# qemu-img convert -O raw xros-kde.qcow2 xros-kde.img
 
 ## 启动
 

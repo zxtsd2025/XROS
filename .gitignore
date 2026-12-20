@@ -15,3 +15,5 @@ __pycache__/
 # 不公开的失败启动 journal
 /logs/xros-failed-boot-journal/
 /logs/packages/
+
+/release/

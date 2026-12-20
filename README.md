@@ -1,6 +1,6 @@
 # XROS beta1.0 — 基于 xrpkg 构建的 KDE Plasma 可启动系统
 
-> 可启动镜像 `xros-kde.qcow2` / `xros-kde.vdi` / `xros-kde.img` 不直接进入 Git 仓库，统一发布在本仓库的 [Releases](https://github.com/zxtsd2025/XROS/releases) 中。下载切分卷、合并和校验方法见下文“下载镜像”。
+> 可启动镜像 `xros-kde.qcow2` / `xros-kde.vdi` 不直接进入 Git 仓库，统一发布在本仓库的 [Releases](https://github.com/zxtsd2025/XROS/releases) 中。下载切分卷、合并和校验方法见下文“下载镜像”。
 
 本工作区是用 **xrpkg 0.1.0 (XROS beta1.0)** 构建的 XROS KDE 桌面系统。基础 ABI 为 **glibc 2.44**，内核为构建时 kernel.org **mainline 7.4-rc7**（`uname -r` = `7.4.0-rc7`，xrpkg 包版本为数字点分的 `7.4.0`）。
 
@@ -125,7 +125,6 @@ GitHub Release 中的大镜像按 **1900 MiB** 切分（GitHub Releases 单附�
 ```bash
 cat xros-kde.qcow2.part-* > xros-kde.qcow2
 cat xros-kde.vdi.part-* > xros-kde.vdi
-cat xros-kde.img.part-* > xros-kde.img
 
 # 校验原始整文件的 SHA256
 sha256sum -c SHA256SUMS --ignore-missing
@@ -133,7 +132,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 
 - `xros-kde.qcow2`：QEMU/KVM 推荐
 - `xros-kde.vdi`：VirtualBox（BIOS 启动）
-- `xros-kde.img`：原始 ext4 磁盘镜像（可选，32 GiB 虚拟容量 / 约 8.2 GiB 占用）
+- 原始 `xros-kde.img` 不随 Release 上传；需要裸盘时可在本地用 `qemu-img convert -O raw xros-kde.qcow2 xros-kde.img` 从 qcow2 转换。
 - `SHA256SUMS` / `parts-SHA256SUMS`：整文件和分卷校验和
 - `xrpkg-0.1.0.xpkg`：当前镜像内同版本的 xrpkg 包，便于单独安装或研究（可选）
 
